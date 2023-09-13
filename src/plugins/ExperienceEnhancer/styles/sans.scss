@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: local('HarmonyOS Sans SC'), url('https://ghproxy.com/github.com/IKKI2000/harmonyos-fonts/raw/main/fonts/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_Regular.ttf') format('truetype');
+}
+
+* {
+  @apply font-sans #{!important};
+}
