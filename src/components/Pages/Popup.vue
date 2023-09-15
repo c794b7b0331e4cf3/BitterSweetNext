@@ -21,6 +21,10 @@
 
 	Client.router.afterEach(updateActive)
 	nextTick(updateActive)
+
+	const functions = computed(() => {
+		return Client.container.resolve(PopupFunctionRegistry).toArray()
+	})
 </script>
 
 <template>
