@@ -2,15 +2,12 @@
 	import Client from '@/modules/Base/Client.ts'
 	import PopupFunctionRegistry from '@/plugins/Bundle/modules/Registry/PopupFunctionRegistry.ts'
 	import PopupMenuRegistry from '@/plugins/Bundle/modules/Registry/PopupMenuRegistry.ts'
-
-	const functions = computed(() => {
-		return Client.container.resolve(PopupFunctionRegistry).toArray()
-	})
+	import { useRoute } from 'vue-router'
 
 	const active = ref<string>()
 
 	function updateActive() {
-		active.value = String(Client.router.currentRoute.value.name)
+		active.value = useRoute().name?.toString() ?? ''
 	}
 
 	const menus = computed(() => {

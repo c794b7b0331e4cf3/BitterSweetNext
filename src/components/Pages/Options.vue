@@ -4,11 +4,12 @@
 	import Client from '@/modules/Base/Client.ts'
 	import SharedString from '@/modules/Base/SharedString.ts'
 	import OptionMenuRegistry from '@/plugins/Bundle/modules/Registry/OptionMenuRegistry.ts'
+	import { useRoute } from 'vue-router'
 
 	const active = ref<string>()
 
 	function updateActive() {
-		active.value = String(Client.router.currentRoute.value.name)
+		active.value = useRoute().name?.toString() ?? ''
 	}
 
 	const menus = computed(() => {
