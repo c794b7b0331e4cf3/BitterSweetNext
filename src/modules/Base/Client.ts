@@ -12,7 +12,7 @@ import { Logger } from 'tslog'
 import ApplicationException from '@/exceptions/ApplicationException.ts'
 
 export default class Client {
-	static env
+	static env: ImportMetaEnv
 	static events
 	static logger
 
@@ -46,7 +46,7 @@ export default class Client {
 	static {
 		this._container = new Container()
 
-		this.env = import.meta.env satisfies ImportMetaEnv
+		this.env = import.meta.env
 		this.events = new EventBus()
 		this.logger = new Logger()
 
