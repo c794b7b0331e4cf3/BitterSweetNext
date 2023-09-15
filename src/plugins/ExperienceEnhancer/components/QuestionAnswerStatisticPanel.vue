@@ -6,6 +6,7 @@
 	import QuestionAnswerStatistic from '@/modules/App/QuestionAnswerStatistic.ts'
 	import { QuestionAnswerStatisticResult } from '@/types/modules/QuestionAnswerStatistic'
 	import { Function } from 'ts-toolbelt'
+	import Client from '@/modules/Base/Client.ts'
 
 	defineProps<{
 		instance: QuestionAnswerStatisticPanel
@@ -34,11 +35,15 @@
 	}
 
 	const today = createStatistic(async () => {
-		return await QuestionAnswerStatistic.loadToday()
+		return await Client.container
+			.resolve(QuestionAnswerStatistic)
+			.loadToday()
 	})
 
 	const total = createStatistic(async () => {
-		return await QuestionAnswerStatistic.loadTotal()
+		return await Client.container
+			.resolve(QuestionAnswerStatistic)
+			.loadTotal()
 	})
 </script>
 

@@ -1,6 +1,7 @@
 import AutoLearnTarget from '@/plugins/Cheater/modules/AutoLearn/AutoLearnTarget.ts'
 import QuestionAnswerStatistic from '@/modules/App/QuestionAnswerStatistic.ts'
 import { injectable, postConstruct } from 'inversify'
+import Client from '@/modules/Base/Client.ts'
 
 @injectable()
 export default class QuestionCount extends AutoLearnTarget {
@@ -9,7 +10,10 @@ export default class QuestionCount extends AutoLearnTarget {
 	readonly needValue = true
 
 	async check() {
-		const [count] = await QuestionAnswerStatistic.loadToday()
+		const [count] = await Client.container
+			.resolve(QuestionAnswerStatistic)
+			.loadToday()
+
 		return count >= this.value
 	}
 
