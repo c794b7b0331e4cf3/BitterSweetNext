@@ -5,10 +5,12 @@ import Action from '@/modules/Action/Action.ts'
 import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import Error from '@/modules/Helper/Error.ts'
 import Client from '@/modules/Base/Client.ts'
-import ApplicationException from '@/exceptions/ApplicationException.ts'
-import { injectable } from 'inversify'
+import { injectable, postConstruct } from 'inversify'
 import Api from '@/modules/Helper/Api.ts'
 import { Account } from '@/plugins/AccountSwitcher/types'
+import { DialogReactive } from 'naive-ui'
+import ApplicationException from '@/exceptions/ApplicationException.ts'
+import { Nullable } from '@/types/utils'
 
 @injectable()
 export default class OpenAccountSwitcher extends Action {
@@ -19,18 +21,17 @@ export default class OpenAccountSwitcher extends Action {
 	readonly name = '打开账号切换器'
 	readonly group = new PluginActionGroup(AccountSwitcher)
 
-	readonly initialKey = '`'
-	protected _created = false
+	protected _dialog: Nullable<DialogReactive> = null
 
 	callback() {
-		if (this._created) {
-			throw new ApplicationException('禁止重复调用')
-				.setLogger(this.logger)
-				.shouldReport()
+		if (this._dialog !== null) {
+			throw new ApplicationException('禁止重复调用').setLogger(
+				this.logger
+			)
 		}
 
 		Api.use(({ $dialog }) => {
-			const dialog = $dialog.create({
+			this._dialog = $dialog.create({
 				title: '账号切换',
 				showIcon: false,
 				content: () =>
@@ -39,18 +40,22 @@ export default class OpenAccountSwitcher extends Action {
 						onSubmit: async (account: Account) => {
 							try {
 								await new LoginTask(account).start()
-								dialog.destroy()
 							} catch (e) {
 								Error.handle(e)
+							} finally {
+								this._dialog?.destroy()
 							}
 						}
 					}),
 				onAfterLeave: () => {
-					this._created = false
+					this._dialog = null
 				}
 			})
 		})
+	}
 
-		this._created = true
+	@postConstruct()
+	protected setup() {
+		super.setup('`')
 	}
 }
