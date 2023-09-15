@@ -10,8 +10,9 @@ import {
 	MustSetup,
 	Named
 } from '@/types/interfaces'
+import { Nullable } from '@/types/utils'
 
-type Key = string | null
+type Key = Nullable<string>
 
 @injectable()
 export default abstract class Action

@@ -1,18 +1,13 @@
 import Plugin from '@/modules/Plugin/Plugin.ts'
 import Client from '@/modules/Base/Client.ts'
 import ActionGroup from '@/modules/Action/ActionGroup.ts'
+import { Construct } from '@/types/utils'
 
 export default class PluginActionGroup extends ActionGroup {
-	readonly id: string
-	readonly name: string
+	readonly name
 
-	protected readonly _plugin: InstanceType<typeof Plugin>
-
-	constructor(base: new () => InstanceType<typeof Plugin>) {
+	constructor(base: Construct<typeof Plugin>) {
 		super()
-
-		this._plugin = Client.container.resolve(base)
-		this.id = this._plugin.generateDataKey('action_group')
-		this.name = `[插件] ${this._plugin.name}`
+		this.name = `[插件] ${Client.container.resolve(base).name}`
 	}
 }
