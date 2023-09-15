@@ -209,7 +209,7 @@ export default class QuestionSection {
 				.join(',')
 		)
 
-		params.append('isCollect', String(state))
+		params.append('isCollect', state.toString())
 
 		const response = await axios.post<{
 			result: boolean
