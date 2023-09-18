@@ -3,11 +3,11 @@ import QuestionAnalysis from '@/plugins/Cheater/components/QuestionAnalysis.vue'
 import { App } from 'vue'
 import VueApp from '@/modules/Base/VueApp.ts'
 import ApplicationException from '@/exceptions/ApplicationException.ts'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import Cheater from '@/plugins/Cheater'
 import { injectable } from 'inversify'
 import QuestionSectionLoader from '@/plugins/Cheater/modules/QuestionSection/QuestionSectionLoader.ts'
 import Client from '@/modules/Base/Client.ts'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 @injectable()
 export default class ToggleQuestionAnalysis extends Action {
@@ -16,7 +16,7 @@ export default class ToggleQuestionAnalysis extends Action {
 		.generateDataKey('toggle_question_analysis')
 
 	readonly name = '切换题目解析'
-	readonly group = new PluginActionGroup(Cheater)
+	readonly group = ActionGroup.createUsingPlugin(Cheater)
 
 	protected _elements = new Set<HTMLElement>()
 	protected _instances = new Set<App>()

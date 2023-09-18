@@ -1,13 +1,13 @@
 import Action from '@/modules/Action/Action.ts'
 import LoginTask from '@/plugins/AccountSwitcher/modules/LoginTask.ts'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import AccountSwitcher from '@/plugins/AccountSwitcher'
 import { Account } from '@/plugins/AccountSwitcher/types'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 export default class AccountSwitchAction extends Action {
 	readonly id: string
 	readonly name: string
-	readonly group = new PluginActionGroup(AccountSwitcher)
+	readonly group = ActionGroup.createUsingPlugin(AccountSwitcher)
 
 	constructor(protected readonly _account: Account) {
 		super()

@@ -2,9 +2,9 @@ import Action from '@/modules/Action/Action.ts'
 import Api from '@/modules/Helper/Api.ts'
 import Client from '@/modules/Base/Client.ts'
 import Cheater from '@/plugins/Cheater'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import { injectable } from 'inversify'
 import QuestionSectionLoader from '@/plugins/Cheater/modules/QuestionSection/QuestionSectionLoader.ts'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 @injectable()
 export default class RecordAllQuestion extends Action {
@@ -13,7 +13,7 @@ export default class RecordAllQuestion extends Action {
 		.generateDataKey('record_all_question')
 
 	readonly name = '记录所有题目'
-	readonly group = new PluginActionGroup(Cheater)
+	readonly group = ActionGroup.createUsingPlugin(Cheater)
 
 	async callback() {
 		for (const section of QuestionSectionLoader.fromCurrentDocument()) {

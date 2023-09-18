@@ -1,13 +1,13 @@
 import Action from '@/modules/Action/Action.ts'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import Cheater from '@/plugins/Cheater'
 import AnswerLoader from '@/plugins/Cheater/modules/AnswerLoader/AnswerLoader.ts'
 import QuestionSectionLoader from '@/plugins/Cheater/modules/QuestionSection/QuestionSectionLoader.ts'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 export default class AnswerAllAction extends Action {
 	readonly id
 	readonly name
-	readonly group = new PluginActionGroup(Cheater)
+	readonly group = ActionGroup.createUsingPlugin(Cheater)
 
 	constructor(
 		protected readonly _instance: InstanceType<typeof AnswerLoader>

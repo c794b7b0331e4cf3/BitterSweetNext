@@ -3,12 +3,12 @@ import Client from '@/modules/Base/Client.ts'
 import Cheater from '@/plugins/Cheater'
 import Api from '@/modules/Helper/Api.ts'
 import { toValue } from '@vueuse/core'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import { injectable } from 'inversify'
 import QuestionSectionLoader from '@/plugins/Cheater/modules/QuestionSection/QuestionSectionLoader.ts'
 import ApplicationException from '@/exceptions/ApplicationException.ts'
 import { DefaultCatch } from 'catch-decorator-ts'
 import Error from '@/modules/Helper/Error.ts'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 @injectable()
 export default class UnCollectAllQuestions extends Action {
@@ -17,7 +17,7 @@ export default class UnCollectAllQuestions extends Action {
 		.generateDataKey('un_collect_all_questions')
 
 	readonly name = '取消收藏所有题目'
-	readonly group = new PluginActionGroup(Cheater)
+	readonly group = ActionGroup.createUsingPlugin(Cheater)
 
 	@DefaultCatch(Error.handle)
 	async callback() {

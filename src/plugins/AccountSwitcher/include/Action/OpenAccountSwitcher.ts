@@ -2,7 +2,6 @@ import Switcher from '@/plugins/AccountSwitcher/components/Switcher.vue'
 import AccountSwitcher from '@/plugins/AccountSwitcher'
 import LoginTask from '@/plugins/AccountSwitcher/modules/LoginTask.ts'
 import Action from '@/modules/Action/Action.ts'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import Error from '@/modules/Helper/Error.ts'
 import Client from '@/modules/Base/Client.ts'
 import { injectable, postConstruct } from 'inversify'
@@ -11,6 +10,7 @@ import { Account } from '@/plugins/AccountSwitcher/types'
 import { DialogReactive } from 'naive-ui'
 import ApplicationException from '@/exceptions/ApplicationException.ts'
 import { Nullable } from '@/types/utils'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 @injectable()
 export default class OpenAccountSwitcher extends Action {
@@ -19,7 +19,7 @@ export default class OpenAccountSwitcher extends Action {
 		.generateDataKey('open_account_switcher')
 
 	readonly name = '打开账号切换器'
-	readonly group = new PluginActionGroup(AccountSwitcher)
+	readonly group = ActionGroup.createUsingPlugin(AccountSwitcher)
 
 	protected _dialog: Nullable<DialogReactive> = null
 

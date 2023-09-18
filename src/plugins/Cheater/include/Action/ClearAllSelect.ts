@@ -1,9 +1,9 @@
 import Action from '@/modules/Action/Action.ts'
 import Cheater from '@/plugins/Cheater'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import { injectable } from 'inversify'
 import QuestionSectionLoader from '@/plugins/Cheater/modules/QuestionSection/QuestionSectionLoader.ts'
 import Client from '@/modules/Base/Client.ts'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 @injectable()
 export default class ClearAllSelect extends Action {
@@ -12,7 +12,7 @@ export default class ClearAllSelect extends Action {
 		.generateDataKey('clear_all_select')
 
 	readonly name = '清除所有选项'
-	readonly group = new PluginActionGroup(Cheater)
+	readonly group = ActionGroup.createUsingPlugin(Cheater)
 
 	callback() {
 		QuestionSectionLoader.fromCurrentDocument().forEach(section => {

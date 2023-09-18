@@ -1,12 +1,12 @@
 import Action from '@/modules/Action/Action.ts'
 import Enhance from '@/plugins/ExperienceEnhancer/modules/Enhance/Enhance.ts'
-import PluginActionGroup from '@/modules/Action/PluginActionGroup.ts'
 import ExperienceEnhancer from '@/plugins/ExperienceEnhancer'
+import ActionGroup from '@/modules/Action/ActionGroup.ts'
 
 export default class EnhanceToggleAction extends Action {
 	readonly id: string
 	readonly name: string
-	readonly group = new PluginActionGroup(ExperienceEnhancer)
+	readonly group = ActionGroup.createUsingPlugin(ExperienceEnhancer)
 
 	constructor(protected readonly _enhance: InstanceType<typeof Enhance>) {
 		super()
