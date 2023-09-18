@@ -4,9 +4,10 @@ import { QuestionAnswerStatisticResult } from '@/types/modules/QuestionAnswerSta
 import ApplicationException from '@/exceptions/ApplicationException.ts'
 import Client from '@/modules/Base/Client.ts'
 import { injectable } from 'inversify'
+import { Loggable } from '@/types/interfaces'
 
 @injectable()
-export default class QuestionAnswerStatistic {
+export default class QuestionAnswerStatistic implements Loggable {
 	get logger() {
 		return Client.logger.getSubLogger({
 			name: '答题统计'
