@@ -16,7 +16,7 @@ export default abstract class BackgroundMessage<
 	abstract readonly name: string
 
 	get registry() {
-		return Client.container.resolve(BackgroundMessageRegistry)
+		return Client.container.get(BackgroundMessageRegistry)
 	}
 
 	get logger() {
