@@ -76,7 +76,7 @@ export default abstract class Menu
 	}
 
 	generateDataKey(key: string) {
-		return `menu.${this.id}.${key}`
+		return `menu.${this._group}.${this.id}.${key}`
 	}
 
 	abstract render(): VNode
