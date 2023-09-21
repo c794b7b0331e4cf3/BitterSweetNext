@@ -7,7 +7,6 @@ import PluginHelper from '@/modules/Helper/Plugin.ts'
 export default class Bundle extends Plugin {
 	readonly id = 'bundle'
 	readonly name = '捆绑'
-	readonly initialState = true
 
 	protected readonly _providers = Object.values(
 		import.meta.glob<{
@@ -21,7 +20,7 @@ export default class Bundle extends Plugin {
 
 	@postConstruct()
 	protected setup() {
-		super.setup()
+		super.setup(true)
 
 		PluginHelper.usingProviders(this._providers, this).then(() => {
 			this.events.emit('state.refresh')
