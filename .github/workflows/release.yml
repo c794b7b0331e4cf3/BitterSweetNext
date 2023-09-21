@@ -1,0 +1,28 @@
+name: 发布版本
+
+on:
+    push:
+        tags:
+            - '*'
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: 签出仓库
+                uses: actions/checkout@v2
+
+            -   name: 设置 Node
+                uses: actions/setup-node@v2
+
+            -   name: 安装 pnpm
+                run: npm install -g pnpm
+
+            -   name: 安装依赖
+                run: pnpm install
+
+            -   name: 构建项目
+                run: pnpm run build
+
+            -   name: 签名并发布
+                run: npx web-ext sign --use-submission-api --channel unlisted --api-key=${{ secrets.AMO_API_KEY }} --api-secret=${{ secrets.AMO_API_SECRET }}
