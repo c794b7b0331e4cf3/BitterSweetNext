@@ -1,27 +1,42 @@
 import Client from '@/modules/Base/Client.ts'
-import { injectable } from 'inversify'
+import { injectable, postConstruct } from 'inversify'
 
 @injectable()
 export default class User {
-	readonly id
-	readonly outlineID
-	readonly productID
+	protected _id!: number
 
-	constructor() {
-		this.id = Number(
-			document
-				.querySelector('.header-nav li a')
-				?.getAttribute('href')
-				?.split('/')[5]
-		)
+	get id() {
+		return this._id
+	}
 
-		this.outlineID = window.outlineId
-		this.productID = window.nowLoginProductId
+	protected _outlineID!: number
+
+	get outlineID() {
+		return this._outlineID
+	}
+
+	protected _productID!: number
+
+	get productID() {
+		return this._productID
 	}
 
 	get logger() {
 		return Client.logger.getSubLogger({
 			name: '用户'
 		})
+	}
+
+	@postConstruct()
+	protected setup() {
+		this._id = Number(
+			document
+				.querySelector('.header-nav li a')
+				?.getAttribute('href')
+				?.split('/')[5]
+		)
+
+		this._outlineID = window.outlineId
+		this._productID = window.nowLoginProductId
 	}
 }
