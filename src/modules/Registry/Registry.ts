@@ -24,7 +24,7 @@ export default abstract class Registry<T extends { id: string }> {
 		return result as TReturn
 	}
 
-	tryFind<TReturn extends T>(id: string) {
+	tryFind<TReturn extends T>(id: string): TReturn {
 		const result = this.find(id)
 
 		if (result === null) {

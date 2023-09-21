@@ -27,7 +27,7 @@
 	}>()
 
 	const logs = ref<string[]>([])
-	const port = Client.container.resolve(AutoLearnPort).connect()
+	const port = Client.container.get(AutoLearnPort).connect()
 
 	const selectDialog = ref<DialogReactive>()
 	const [SelectTemplate, Select] = createReusableTemplate<{
@@ -41,7 +41,7 @@
 				_: typeof message,
 				item: new () => T
 			): _ is T => {
-				return message.id === Client.container.resolve(item).id
+				return message.id === Client.container.get(item).id
 			}
 
 			if (check(message, Log)) {
@@ -62,11 +62,9 @@
 							h(Select, {
 								items: message.data.items,
 								submit: (id: number) => {
-									Client.container
-										.resolve(SelectProduct)
-										.send({
-											id
-										})
+									Client.container.get(SelectProduct).send({
+										id
+									})
 
 									selectDialog.value?.destroy()
 								}
@@ -87,7 +85,7 @@
 
 	function refreshLearner() {
 		Client.container
-			.resolve(LoadAutoLearnerData)
+			.get(LoadAutoLearnerData)
 			.send()
 			.then(data => {
 				learner.value = data
@@ -101,7 +99,7 @@
 	const stopping = ref(false)
 
 	function stop() {
-		Client.container.resolve(StopAutoLearn).send()
+		Client.container.get(StopAutoLearn).send()
 		stopping.value = true
 	}
 </script>

@@ -2,23 +2,28 @@ import { Component, MaybeRef, VNode } from 'vue'
 import { MenuOption, NIcon } from 'naive-ui'
 import { RouterLink } from 'vue-router'
 import Client from '@/modules/Base/Client.ts'
-import { injectable } from 'inversify'
-import { Identifiable, Loggable, Named } from '@/types/interfaces'
+import { injectable, postConstruct } from 'inversify'
+import {
+	CanGenerateDataKey,
+	Identifiable,
+	Loggable,
+	MustSetup,
+	Named
+} from '@/types/interfaces'
+import { Box } from '@vicons/tabler'
 
 @injectable()
-export default abstract class Menu implements Identifiable, Named, Loggable {
+export default abstract class Menu
+	implements Identifiable, Named, CanGenerateDataKey, Loggable, MustSetup
+{
 	abstract readonly id: string
 	abstract readonly name: string
 
-	readonly icon?: Component
-	protected readonly _children?: MaybeRef<Menu[]>
+	readonly icon: Component = Box
+	protected readonly _children: MaybeRef<Menu[]> = []
 	protected readonly _group: string = 'menu'
 
 	get children() {
-		if (this._children === undefined) {
-			return null
-		}
-
 		return this._children
 	}
 
@@ -33,8 +38,6 @@ export default abstract class Menu implements Identifiable, Named, Loggable {
 	}
 
 	get option(): MenuOption {
-		this._setupRouter()
-
 		const shared = {
 			icon: () =>
 				h(NIcon, {
@@ -42,9 +45,9 @@ export default abstract class Menu implements Identifiable, Named, Loggable {
 				})
 		} satisfies MenuOption
 
-		const children = toValue(this.children)
+		const children = toValue(this._children)
 
-		if (children !== null) {
+		if (children.length > 0) {
 			return {
 				...shared,
 				type: 'group',
@@ -78,7 +81,8 @@ export default abstract class Menu implements Identifiable, Named, Loggable {
 
 	abstract render(): VNode
 
-	protected _setupRouter() {
+	@postConstruct()
+	protected setup() {
 		const routeName = this.generateDataKey('route')
 
 		if (Client.router.hasRoute(routeName)) {
@@ -93,26 +97,30 @@ export default abstract class Menu implements Identifiable, Named, Loggable {
 
 		const registeredRouteNames = new Set<string>()
 
-		watch(toRef(this, 'children'), items => {
-			registeredRouteNames.forEach(name => {
-				Client.router.removeRoute(name)
-			})
-
-			registeredRouteNames.clear()
-
-			items?.forEach((menu: InstanceType<typeof Menu>) => {
-				const routeName = menu.generateDataKey('route')
-
-				Client.router.addRoute(this._group, {
-					path: menu.id.replace(/\./g, '/'),
-					name: routeName,
-					component: menu.render()
+		watch(
+			toRef(this, 'children'),
+			items => {
+				registeredRouteNames.forEach(name => {
+					Client.router.removeRoute(name)
 				})
 
-				registeredRouteNames.add(routeName)
-			})
-		}, {
-			immediate: true
-		})
+				registeredRouteNames.clear()
+
+				items?.forEach((menu: InstanceType<typeof Menu>) => {
+					const routeName = menu.generateDataKey('route')
+
+					Client.router.addRoute(this._group, {
+						path: menu.id.replace(/\./g, '/'),
+						name: routeName,
+						component: menu.render()
+					})
+
+					registeredRouteNames.add(routeName)
+				})
+			},
+			{
+				immediate: true
+			}
+		)
 	}
 }

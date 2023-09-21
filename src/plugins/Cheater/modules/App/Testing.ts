@@ -7,7 +7,7 @@ import Cheater from '@/plugins/Cheater'
 
 export default class Testing {
 	static get logger() {
-		return Client.container.resolve(Cheater).logger.getSubLogger({
+		return Client.container.get(Cheater).logger.getSubLogger({
 			name: '测试'
 		})
 	}
@@ -32,7 +32,7 @@ export default class Testing {
 			home.data
 				.querySelector('.courseexam:NOT(#a_skill)')
 				?.getAttribute('href') ??
-			`/testing/unitList/fuxi/${User.outlineID}`
+			`/testing/unitList/fuxi/${Client.container.get(User).outlineID}`
 
 		const list = await axios.get<HTMLElement>(
 			Url.generateUsingCurrentDomain(link),
@@ -67,7 +67,7 @@ export default class Testing {
 		const home = await this.fetchHome()
 		const link =
 			home.data.querySelector('#a_skill')?.getAttribute('href') ??
-			`/testing/skillList/jineng/${User.outlineID}`
+			`/testing/skillList/jineng/${Client.container.get(User).outlineID}`
 
 		const list = await axios.get<HTMLElement>(
 			Url.generateUsingCurrentDomain(link),

@@ -22,16 +22,16 @@ export default abstract class ModuleProvider<
 	@DefaultCatch(Error.handle)
 	async register() {
 		for (const item of await this.items) {
-			const instance = Client.container.resolve(item)
-			Client.container.resolve(this._registry).add(instance)
+			const instance = Client.container.get(item)
+			Client.container.get(this._registry).add(instance)
 		}
 	}
 
 	@DefaultCatch(Error.handle)
 	async unregister() {
 		for (const item of await this.items) {
-			const instance = Client.container.resolve(item)
-			Client.container.resolve(this._registry).delete(instance)
+			const instance = Client.container.get(item)
+			Client.container.get(this._registry).delete(instance)
 		}
 	}
 }

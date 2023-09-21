@@ -1,7 +1,7 @@
 import '@abraham/reflection'
 import { Container } from 'inversify'
-import { createPinia } from 'pinia'
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createPinia, Pinia } from 'pinia'
+import { createMemoryHistory, createRouter, Router } from 'vue-router'
 import { createPersistedState } from 'pinia-plugin-persistedstate'
 import { NEmpty } from 'naive-ui'
 import Popup from '@/components/Pages/Popup.vue'
@@ -15,41 +15,36 @@ import { h } from 'vue'
 export default class Client {
 	protected static _env: ImportMetaEnv
 
-	static get env(): ImportMetaEnv {
-		return this._env
-	}
-
-	protected static _events
+	protected static _events: EventBus
+	protected static _logger: Logger<unknown>
 
 	static get events() {
 		return this._events
 	}
-
-	protected static _logger
+	protected static _pinia: Pinia
 
 	static get logger() {
 		return this._logger
 	}
-
-	protected static _pinia
+	protected static _router: Router
 
 	static get pinia() {
 		return this._pinia
 	}
-
-	protected static _router
+	protected static _kgc_domains: string[]
 
 	static get router() {
 		return this._router
 	}
-
-	protected static _kgc_domains
+	protected static _container: Container
 
 	static get kgc_domains() {
 		return this._kgc_domains
 	}
 
-	protected static _container
+	static get env() {
+		return this._env
+	}
 
 	static get container() {
 		return this._container

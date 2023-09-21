@@ -9,12 +9,12 @@
 	const active = ref<string>()
 
 	function updateActive() {
-		active.value = useRoute().name?.toString() ?? ''
+		active.value = useRoute()?.name?.toString() ?? ''
 	}
 
 	const menus = computed(() => {
 		return Client.container
-			.resolve(OptionMenuRegistry)
+			.get(OptionMenuRegistry)
 			.toArray()
 			.map(menu => {
 				return menu.option

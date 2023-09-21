@@ -24,14 +24,14 @@
 	})
 
 	const accounts = computed(() => {
-		return toValue(Client.container.resolve(AccountSwitcher).accounts)
+		return toValue(Client.container.get(AccountSwitcher).accounts)
 	})
 
-	const sourceRegistry = Client.container.resolve(AutoLearnSourceRegistry)
-	const sourceOrderRegistry = Client.container.resolve(
+	const sourceRegistry = Client.container.get(AutoLearnSourceRegistry)
+	const sourceOrderRegistry = Client.container.get(
 		AutoLearnSourceOrderRegistry
 	)
-	const targetRegistry = Client.container.resolve(AutoLearnTargetRegistry)
+	const targetRegistry = Client.container.get(AutoLearnTargetRegistry)
 
 	const currentTarget = computed(() => {
 		if (data.value.target === null) {
@@ -54,18 +54,17 @@
 		)
 	})
 
-	Client.router.push({})
-
 	function start() {
 		if (!valid.value) {
 			return
 		}
 
-		Client.container.resolve(StartAutoLearn).send({
+		Client.container.get(StartAutoLearn).send({
 			account: data.value.account!,
 			source: data.value.source!,
 			order: data.value.order!,
-			target: data.value.target!
+			target: data.value.target!,
+			targetValue: currentTarget.value!.value
 		})
 
 		$emits('submit')
@@ -109,7 +108,7 @@
 		<n-form-item label="域名 (跟随重定向插件)">
 			<n-radio-group
 				v-model:value="
-					toRef(Client.container.resolve(Redirector), 'target').value
+					toRef(Client.container.get(Redirector), 'target').value
 				">
 				<template v-for="item in Client.kgc_domains">
 					<n-radio-button :label="item" :value="item" />
@@ -135,7 +134,7 @@
 						@click="
 							Client.router.push({
 								name: Client.container
-									.resolve(AccountSwitcher)
+									.get(AccountSwitcher)
 									.menu.generateDataKey('route')
 							})
 						">

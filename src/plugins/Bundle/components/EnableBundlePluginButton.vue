@@ -2,7 +2,7 @@
 	import Client from '@/modules/Base/Client.ts'
 	import Bundle from '@/plugins/Bundle'
 
-	const instance = Client.container.resolve(Bundle)
+	const instance = Client.container.get(Bundle)
 </script>
 
 <template>

@@ -10,11 +10,9 @@ export default class DatabaseFallbackFavoriteAnswerLoader extends AnswerLoader {
 	readonly name = '数据库+收藏'
 
 	async load() {
-		const databaseAnswerLoader =
-			Client.container.resolve(DatabaseAnswerLoader)
+		const databaseAnswerLoader = Client.container.get(DatabaseAnswerLoader)
 
-		const favoriteAnswerLoader =
-			Client.container.resolve(FavoriteAnswerLoader)
+		const favoriteAnswerLoader = Client.container.get(FavoriteAnswerLoader)
 
 		databaseAnswerLoader.sections = this._sections
 		const resultFromDatabase = await databaseAnswerLoader.load()

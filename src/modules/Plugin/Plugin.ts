@@ -6,15 +6,36 @@ import { Ref } from 'vue'
 import CenterEmpty from '@/components/Shared/CenterEmpty.vue'
 import Error from '@/modules/Helper/Error.ts'
 import PluginOptionMenu from '@/modules/Menu/PluginOptionMenu.ts'
+import {
+	CanGenerateDataKey,
+	HasDepends,
+	HasEvents,
+	Identifiable,
+	Loggable,
+	Modular,
+	MustSetup,
+	Named
+} from '@/types/interfaces'
+import { Construct } from '@/types/utils'
+import PluginRegistry from '@/modules/Registry/PluginRegistry.ts'
 
 @injectable()
-export default abstract class Plugin {
+export default abstract class Plugin
+	implements
+		Identifiable,
+		Named,
+		Loggable,
+		CanGenerateDataKey,
+		HasEvents,
+		HasDepends<Plugin>,
+		MustSetup,
+		Modular
+{
 	abstract readonly id: string
 	abstract readonly name: string
-	readonly depends_on: (new () => Plugin)[] = []
+	readonly depends_on: Construct<Plugin>[] = []
 
 	readonly events = new EventBus()
-	readonly initialState: boolean = false
 
 	constructor() {
 		this.events.on('enable', () => {
@@ -32,6 +53,10 @@ export default abstract class Plugin {
 				Error.handle(e)
 			}
 		})
+	}
+
+	get registry() {
+		return Client.container.resolve(PluginRegistry)
 	}
 
 	protected _state!: Ref<boolean>
@@ -60,6 +85,14 @@ export default abstract class Plugin {
 		return new PluginOptionMenu(this)
 	}
 
+	register() {
+		this.registry.add(this)
+	}
+
+	unregister() {
+		this.registry.delete(this)
+	}
+
 	renderOption() {
 		return h(CenterEmpty, null, () => '无可配置项')
 	}
@@ -77,10 +110,10 @@ export default abstract class Plugin {
 	}
 
 	@postConstruct()
-	protected setup() {
+	protected setup(initialState = false) {
 		this._state = Storage.sync.ref<boolean>(
 			this.generateDataKey('state'),
-			this.initialState
+			initialState
 		)
 	}
 }

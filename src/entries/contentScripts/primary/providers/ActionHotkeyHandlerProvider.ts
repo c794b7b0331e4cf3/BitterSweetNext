@@ -8,7 +8,7 @@ import { watchTriggerable } from '@vueuse/core'
 
 export default class ActionHotkeyHandlerProvider extends Provider {
 	register() {
-		const registry = Client.container.resolve(ActionRegistry)
+		const registry = Client.container.get(ActionRegistry)
 		const watchers = new Set<WatchStopHandle>()
 
 		const { trigger } = watchTriggerable(

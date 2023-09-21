@@ -12,7 +12,7 @@ export default class AnswerAllActionProvider extends Provider {
 	>()
 
 	register() {
-		const registry = Client.container.resolve(AnswerLoaderRegistry)
+		const registry = Client.container.get(AnswerLoaderRegistry)
 
 		const { trigger } = watchTriggerable(
 			toRef(registry, 'items'),
@@ -21,7 +21,7 @@ export default class AnswerAllActionProvider extends Provider {
 
 				items.forEach(loader => {
 					const action = new AnswerAllAction(loader)
-					Client.container.resolve(ActionRegistry).add(action)
+					Client.container.get(ActionRegistry).add(action)
 					this._registeredActions.add(action)
 				})
 			},
@@ -39,7 +39,7 @@ export default class AnswerAllActionProvider extends Provider {
 
 	protected _unbindAllActions() {
 		this._registeredActions.forEach(action => {
-			Client.container.resolve(ActionRegistry).delete(action)
+			Client.container.get(ActionRegistry).delete(action)
 		})
 
 		this._registeredActions.clear()

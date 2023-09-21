@@ -13,7 +13,7 @@
 
 	const enhances = computed(() => {
 		return Client.container
-			.resolve(EnhanceRegistry)
+			.get(EnhanceRegistry)
 			.toArray()
 			.filter(enhance => {
 				return enhance.id.startsWith(

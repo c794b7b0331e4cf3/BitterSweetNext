@@ -13,6 +13,7 @@ interface Data {
 	source: string
 	order: string
 	target: string
+	targetValue: number
 }
 
 @injectable()
@@ -22,7 +23,7 @@ export default class StartAutoLearn extends BackgroundMessage<Data> {
 
 	protected async callback(data: Data) {
 		const account = toRaw(
-			toValue(Client.container.resolve(AccountSwitcher).accounts).find(
+			toValue(Client.container.get(AccountSwitcher).accounts).find(
 				account => data.account === account.name
 			)
 		)
@@ -34,20 +35,19 @@ export default class StartAutoLearn extends BackgroundMessage<Data> {
 		}
 
 		const source = toRaw(
-			Client.container
-				.resolve(AutoLearnSourceRegistry)
-				.tryFind(data.source)
+			Client.container.get(AutoLearnSourceRegistry).tryFind(data.source)
 		)
+
 		const order = toRaw(
 			Client.container
-				.resolve(AutoLearnSourceOrderRegistry)
+				.get(AutoLearnSourceOrderRegistry)
 				.tryFind(data.order)
 		)
 		const target = toRaw(
-			Client.container
-				.resolve(AutoLearnTargetRegistry)
-				.tryFind(data.target)
+			Client.container.get(AutoLearnTargetRegistry).tryFind(data.target)
 		)
+
+		target.value = data.targetValue
 
 		const instance = new AutoLearner(account, source, order, target)
 		Client.container.bind(AutoLearner).toConstantValue(instance)

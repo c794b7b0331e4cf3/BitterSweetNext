@@ -11,7 +11,7 @@ export default class CorrectRate extends AutoLearnTarget {
 
 	async check() {
 		const [, , rate] = await Client.container
-			.resolve(QuestionAnswerStatistic)
+			.get(QuestionAnswerStatistic)
 			.loadToday()
 
 		return rate >= this.value

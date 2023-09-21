@@ -11,7 +11,7 @@
 	const result = ref<Question[]>([])
 
 	Client.container
-		.resolve(QueryAllQuestions)
+		.get(QueryAllQuestions)
 		.send()
 		.then(data => {
 			result.value = data
@@ -33,7 +33,7 @@
 		})
 	})
 
-	const columns = [
+	const columns: DataTableColumn<Question>[] = [
 		{
 			title: 'ID',
 			key: 'id',
@@ -41,6 +41,7 @@
 		},
 		{
 			title: '标题',
+			key: 'title',
 			render: item => {
 				const lastId = item.relative_path?.split('/')?.at(-1)
 
@@ -63,6 +64,7 @@
 		},
 		{
 			title: '选项',
+			key: 'options',
 			render: item => {
 				if (!item.options) {
 					return
@@ -100,7 +102,7 @@
 			title: '答案',
 			key: 'answers'
 		}
-	] as DataTableColumn<Question>[]
+	]
 
 	const missingOptions = computed(() => {
 		return result.value.filter(question => {

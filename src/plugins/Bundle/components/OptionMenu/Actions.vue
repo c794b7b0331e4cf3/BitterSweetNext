@@ -10,7 +10,7 @@
 
 	const actions = computed(() => {
 		return groupBy(
-			Client.container.resolve(ActionRegistry).toArray(),
+			Client.container.get(ActionRegistry).toArray(),
 			action => action.group.name
 		)
 	})

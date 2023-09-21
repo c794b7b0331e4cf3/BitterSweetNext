@@ -9,7 +9,7 @@ export default class PluginStateHandlerProvider extends Provider {
 
 	register() {
 		Client.container
-			.resolve(PluginRegistry)
+			.get(PluginRegistry)
 			.toArray()
 			.forEach(plugin => {
 				const { trigger } = watchTriggerable(

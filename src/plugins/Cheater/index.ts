@@ -45,7 +45,7 @@ export default class Cheater extends Plugin {
 					eager: true
 				})
 			).map(module => {
-				return Client.container.resolve(module.default)
+				return Client.container.get(module.default)
 			})
 		)
 	}

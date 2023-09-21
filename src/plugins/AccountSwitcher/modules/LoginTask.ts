@@ -24,7 +24,7 @@ import Url from '@/modules/Helper/Url.ts'
 
 export default class LoginTask {
 	readonly domain = 's.bdqn.cn'
-	protected _account_switcher = Client.container.resolve(AccountSwitcher)
+	protected _account_switcher = Client.container.get(AccountSwitcher)
 
 	protected _attempt = 1
 	protected _notification!: NotificationReactive
@@ -72,7 +72,7 @@ export default class LoginTask {
 
 		return Url.generateUsingDomain(
 			response.request.responseURL,
-			toValue(Client.container.resolve(Redirector).target)
+			toValue(Client.container.get(Redirector).target)
 		)
 	}
 
@@ -125,7 +125,7 @@ export default class LoginTask {
 		})
 
 		const captchaResolver = Client.container
-			.resolve(CaptchaResolverRegistry)
+			.get(CaptchaResolverRegistry)
 			.find(toValue(this._account_switcher.captcha_resolver))
 
 		if (captchaResolver === null) {
@@ -253,7 +253,7 @@ export default class LoginTask {
 	protected async _redirect() {
 		const url = await this.getFinalLink()
 		const processor = find(
-			Client.container.resolve(ResultProcessorRegistry).toArray(),
+			Client.container.get(ResultProcessorRegistry).toArray(),
 			processor =>
 				this._account_switcher.result_processor.value === processor.id
 		)
@@ -277,7 +277,7 @@ export default class LoginTask {
 		)
 
 		if (!response.request.responseURL.includes('login')) {
-			const cookie = await Client.container.resolve(QueryCookie).send({
+			const cookie = await Client.container.get(QueryCookie).send({
 				name: 'loginName',
 				domain: this.domain
 			})

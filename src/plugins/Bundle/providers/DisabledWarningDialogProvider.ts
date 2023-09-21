@@ -10,7 +10,7 @@ export default class DisabledWarningDialogProvider extends Provider {
 	protected _dialog?: DialogReactive
 
 	setup() {
-		const instance = Client.container.resolve(Bundle)
+		const instance = Client.container.get(Bundle)
 
 		watch(
 			toRef(instance, 'state'),

@@ -21,7 +21,7 @@ export default abstract class AnswerLoader {
 
 	get logger() {
 		return Client.container
-			.resolve(Cheater)
+			.get(Cheater)
 			.logger.getSubLogger({
 				name: '答案加载器'
 			})
@@ -32,12 +32,12 @@ export default abstract class AnswerLoader {
 
 	generateDataKey(name: string) {
 		return Client.container
-			.resolve(Cheater)
+			.get(Cheater)
 			.generateDataKey(`answer_loader.${this.id}.${name}`)
 	}
 
 	async autoAnswer() {
-		const instance = Client.container.resolve(Cheater)
+		const instance = Client.container.get(Cheater)
 
 		if (!toValue(instance.silent)) {
 			Api.use(({ $loadingBar }) => {

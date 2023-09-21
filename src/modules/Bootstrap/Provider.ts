@@ -1,10 +1,13 @@
 import Client from '@/modules/Base/Client.ts'
-import { MaybePromise } from '@/types/utils'
+import { Construct, MaybePromise } from '@/types/utils'
 import { injectable } from 'inversify'
+import { HasDepends, Loggable } from '@/types/interfaces'
 
 @injectable()
-export default abstract class Provider {
-	readonly depends_on: (new () => Provider)[] = []
+export default abstract class Provider
+	implements Loggable, HasDepends<Provider>
+{
+	readonly depends_on: Construct<Provider>[] = []
 
 	get logger() {
 		return Client.logger.getSubLogger({

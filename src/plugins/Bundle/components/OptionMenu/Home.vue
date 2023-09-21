@@ -6,7 +6,7 @@
 	import Navigate from '@/components/Shared/Navigate.vue'
 
 	const plugins = computed(() => {
-		return Client.container.resolve(PluginRegistry).toArray()
+		return Client.container.get(PluginRegistry).toArray()
 	})
 
 	const enabledPluginCount = computed(() => {

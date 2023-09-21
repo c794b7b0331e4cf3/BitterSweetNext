@@ -11,7 +11,7 @@ export default class Plugins extends OptionMenu {
 
 	protected readonly _children = computed(() => {
 		return Client.container
-			.resolve(PluginRegistry)
+			.get(PluginRegistry)
 			.toArray()
 			.sort((prev, next) => {
 				const target = 'bundle'

@@ -13,7 +13,7 @@ export default class Random extends AutoLearnSource {
 	async get() {
 		const target = sample(
 			Client.container
-				.resolve(AutoLearnSourceRegistry)
+				.get(AutoLearnSourceRegistry)
 				.toArray()
 				.filter(item => {
 					return this.id !== item.id

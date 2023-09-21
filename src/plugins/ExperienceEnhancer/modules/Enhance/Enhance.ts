@@ -26,7 +26,7 @@ export default abstract class Enhance {
 
 	get logger() {
 		return Client.container
-			.resolve(ExperienceEnhancer)
+			.get(ExperienceEnhancer)
 			.logger.getSubLogger({
 				name: '增强器'
 			})
@@ -43,7 +43,7 @@ export default abstract class Enhance {
 
 	generateDataKey(key: string) {
 		return Client.container
-			.resolve(ExperienceEnhancer)
+			.get(ExperienceEnhancer)
 			.generateDataKey(`enhance.${this.id}.${key}`)
 	}
 

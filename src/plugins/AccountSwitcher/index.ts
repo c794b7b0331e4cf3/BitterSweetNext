@@ -97,12 +97,12 @@ export default class AccountSwitcher extends Plugin {
 
 		this._captcha_resolver = Storage.sync.ref(
 			this.generateDataKey('captcha_resolver'),
-			Client.container.resolve(AutoVerifyApi).id
+			Client.container.get(AutoVerifyApi).id
 		)
 
 		this._result_processor = Storage.sync.ref(
 			this.generateDataKey('open_method'),
-			Client.container.resolve(OpenInNewTab).id
+			Client.container.get(OpenInNewTab).id
 		)
 	}
 }

@@ -10,14 +10,14 @@ export default class PluginDependencyHandlerProvider extends Provider {
 	readonly depends_on = [PluginStateHandlerProvider]
 
 	register() {
-		const plugins = Client.container.resolve(PluginRegistry).toArray()
+		const plugins = Client.container.get(PluginRegistry).toArray()
 
 		plugins.forEach(plugin => {
 			plugin.events.on('enable', () => {
 				if (plugin.depends_on.length > 0) {
 					const dependencies = plugin.depends_on
 						.map(plugin => {
-							return Client.container.resolve(plugin)
+							return Client.container.get(plugin)
 						})
 						.filter(plugin => {
 							return !toValue(plugin.state)
@@ -43,7 +43,7 @@ export default class PluginDependencyHandlerProvider extends Provider {
 		plugins.forEach(plugin => {
 			plugin.events.on('disable', () => {
 				const dependencies = Client.container
-					.resolve(PluginRegistry)
+					.get(PluginRegistry)
 					.toArray()
 					.filter(item => {
 						return toValue(item.state)
@@ -51,8 +51,7 @@ export default class PluginDependencyHandlerProvider extends Provider {
 					.filter(item => {
 						return !!item.depends_on.find(depend => {
 							return (
-								Client.container.resolve(depend) ===
-								toRaw(plugin)
+								Client.container.get(depend) === toRaw(plugin)
 							)
 						})
 					})

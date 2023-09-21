@@ -12,7 +12,7 @@ export default class OpenOptionsPage extends Action {
 	readonly group = ActionGroup.createUsingPlugin(Bundle)
 
 	async callback() {
-		await Client.container.resolve(OpenOptionsPageMessage).send()
+		await Client.container.get(OpenOptionsPageMessage).send()
 	}
 
 	@postConstruct()

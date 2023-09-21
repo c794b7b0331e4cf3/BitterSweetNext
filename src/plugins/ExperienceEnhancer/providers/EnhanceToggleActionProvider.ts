@@ -12,7 +12,7 @@ export default class EnhanceToggleActionProvider extends Provider {
 	>()
 
 	register() {
-		const registry = Client.container.resolve(EnhanceRegistry)
+		const registry = Client.container.get(EnhanceRegistry)
 
 		const { trigger } = watchTriggerable(
 			toRef(registry, 'items'),
@@ -21,7 +21,7 @@ export default class EnhanceToggleActionProvider extends Provider {
 
 				items.forEach(enhance => {
 					const action = new EnhanceToggleAction(enhance)
-					Client.container.resolve(ActionRegistry).add(action)
+					Client.container.get(ActionRegistry).add(action)
 					this._registeredActions.add(action)
 				})
 			},
@@ -39,7 +39,7 @@ export default class EnhanceToggleActionProvider extends Provider {
 
 	protected _unbindAllActions() {
 		this._registeredActions.forEach(action => {
-			Client.container.resolve(ActionRegistry).delete(action)
+			Client.container.get(ActionRegistry).delete(action)
 		})
 
 		this._registeredActions.clear()

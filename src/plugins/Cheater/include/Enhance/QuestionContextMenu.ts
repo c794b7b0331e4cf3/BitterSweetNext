@@ -26,7 +26,7 @@ export default class QuestionContextMenu extends Enhance {
 	constructor() {
 		super()
 
-		const cheater = Client.container.resolve(Cheater)
+		const cheater = Client.container.get(Cheater)
 		this.id = cheater.generateDataKey(`enhance.question_context_menu`)
 		this.name = `[${cheater.name}] 题目右键菜单`
 	}
@@ -60,7 +60,7 @@ export default class QuestionContextMenu extends Enhance {
 				new ContextMenuGroup(
 					'自动答题',
 					Client.container
-						.resolve(AnswerLoaderRegistry)
+						.get(AnswerLoaderRegistry)
 						.toArray()
 						.map(answerLoader => {
 							return new ContextMenuItem(

@@ -8,7 +8,7 @@ import ActionGroup from '@/modules/Action/ActionGroup.ts'
 @injectable()
 export default class ClearAllSelect extends Action {
 	readonly id = Client.container
-		.resolve(Cheater)
+		.get(Cheater)
 		.generateDataKey('clear_all_select')
 
 	readonly name = '清除所有选项'

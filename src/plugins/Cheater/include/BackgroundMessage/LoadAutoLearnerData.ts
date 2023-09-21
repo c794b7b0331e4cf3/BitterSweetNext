@@ -29,7 +29,7 @@ export default class LoadAutoLearnerData extends BackgroundMessage<
 			return
 		}
 
-		const learner = Client.container.resolve(AutoLearner)
+		const learner = Client.container.get(AutoLearner)
 
 		return {
 			attempts: learner.attempts,

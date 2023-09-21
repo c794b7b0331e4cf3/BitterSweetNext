@@ -13,7 +13,7 @@ export default class Settings extends OptionMenu {
 
 	render() {
 		return h(PluginOption, {
-			instance: Client.container.resolve(Cheater)
+			instance: Client.container.get(Cheater)
 		})
 	}
 }

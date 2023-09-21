@@ -2,8 +2,7 @@ import Client from '@/modules/Base/Client.ts'
 import Cheater from '@/plugins/Cheater'
 import AutoLearnSource from '@/plugins/Cheater/modules/AutoLearn/AutoLearnSource.ts'
 import AutoLearnTarget from '@/plugins/Cheater/modules/AutoLearn/AutoLearnTarget.ts'
-import DatabaseFallbackFavoriteAnswerLoader
-	from '@/plugins/Cheater/include/AnswerLoader/DatabaseFallbackFavoriteAnswerLoader.ts'
+import DatabaseFallbackFavoriteAnswerLoader from '@/plugins/Cheater/include/AnswerLoader/DatabaseFallbackFavoriteAnswerLoader.ts'
 import AutoLearnSourceOrder from '@/plugins/Cheater/modules/AutoLearn/AutoLearnSourceOrder.ts'
 import axios from 'axios'
 import QuestionSection from '@/plugins/Cheater/modules/QuestionSection/QuestionSection.ts'
@@ -24,6 +23,7 @@ import SelectProduct from '@/plugins/Cheater/include/BackgroundMessage/SelectPro
 import FinishAnswer from '@/plugins/Cheater/include/BackgroundPortMessage/AutoLearn/FinishAnswer.ts'
 import StopAutoLearn from '@/plugins/Cheater/include/BackgroundMessage/StopAutoLearn.ts'
 import { postConstruct } from 'inversify'
+import FakeUser from '@/plugins/Cheater/modules/App/FakeUser.ts'
 
 export default class AutoLearner {
 	protected _running = false
@@ -37,8 +37,7 @@ export default class AutoLearner {
 		protected readonly _source: InstanceType<typeof AutoLearnSource>,
 		protected readonly _order: InstanceType<typeof AutoLearnSourceOrder>,
 		protected readonly _target: InstanceType<typeof AutoLearnTarget>
-	) {
-	}
+	) {}
 
 	protected _loginFailedCount = 0
 
@@ -75,7 +74,7 @@ export default class AutoLearner {
 	}
 
 	get logger() {
-		return Client.container.resolve(Cheater).logger.getSubLogger({
+		return Client.container.get(Cheater).logger.getSubLogger({
 			name: '自动刷题'
 		})
 	}
@@ -98,26 +97,30 @@ export default class AutoLearner {
 				}
 			)
 
-			User.id = Number(
-				loadResponse.data
-					.querySelector('.header-nav li a')
-					?.getAttribute('href')
-					?.split('/')[5]
-			)
-
-			User.outlineID = Number(
-				loadResponse.data
-					.querySelector('#a_skill')
-					?.getAttribute('href')
-					?.match(/\d+/)?.[0]
-			)
-
-			User.productID = Number(
-				loadResponse.data
-					.querySelector('.accp-c .current')
-					?.getAttribute('onclick')
-					?.match(/\d+/)?.[0]
-			)
+			Client.container
+				.bind(User)
+				.toConstantValue(
+					new FakeUser(
+						Number(
+							loadResponse.data
+								.querySelector('.header-nav li a')
+								?.getAttribute('href')
+								?.split('/')[5]
+						),
+						Number(
+							loadResponse.data
+								.querySelector('#a_skill')
+								?.getAttribute('href')
+								?.match(/\d+/)?.[0]
+						),
+						Number(
+							loadResponse.data
+								.querySelector('.accp-c .current')
+								?.getAttribute('onclick')
+								?.match(/\d+/)?.[0]
+						)
+					)
+				)
 
 			while (true) {
 				if (this._stop) {
@@ -154,7 +157,7 @@ export default class AutoLearner {
 					})
 
 					this._log('获取答案')
-					const answerer = Client.container.resolve(
+					const answerer = Client.container.get(
 						DatabaseFallbackFavoriteAnswerLoader
 					)
 
@@ -234,20 +237,21 @@ export default class AutoLearner {
 			}
 		})
 
+		Client.container.rebind(User).toSelf().inSingletonScope()
 		this._running = false
 	}
 
 	@postConstruct()
 	setup() {
-		this._domain = toValue(Client.container.resolve(Redirector).target)
-		this._port = Client.container.resolve(AutoLearnPort)
+		this._domain = toValue(Client.container.get(Redirector).target)
+		this._port = Client.container.get(AutoLearnPort)
 
 		this._max_login_attempts = Storage.sync.ref(
 			this.generateDataKey('max_login_attempts'),
 			3
 		)
 
-		Client.container.resolve(StopAutoLearn).addHandler(() => {
+		Client.container.get(StopAutoLearn).addHandler(() => {
 			Client.container.unbind(AutoLearner)
 			this._stop = true
 		})
@@ -282,7 +286,7 @@ export default class AutoLearner {
 
 				const selected = new Promise(resolve => {
 					Client.container
-						.resolve(SelectProduct)
+						.get(SelectProduct)
 						.addHandler(async data => {
 							const params = new URLSearchParams()
 							params.append('rememberMe', '0')

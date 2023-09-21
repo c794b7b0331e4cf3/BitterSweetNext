@@ -20,7 +20,7 @@
 
 	const captchaResolverOptions = computed(() => {
 		return Client.container
-			.resolve(CaptchaResolverRegistry)
+			.get(CaptchaResolverRegistry)
 			.toArray()
 			.map(item => {
 				return {
@@ -66,12 +66,12 @@
 	}
 
 	const processors = computed(() => {
-		return Client.container.resolve(ResultProcessorRegistry).toArray()
+		return Client.container.get(ResultProcessorRegistry).toArray()
 	})
 
 	const currentCaptchaResolver = computed(() => {
 		return Client.container
-			.resolve(CaptchaResolverRegistry)
+			.get(CaptchaResolverRegistry)
 			.find(toValue(props.instance.captcha_resolver))
 	})
 

@@ -12,7 +12,7 @@ import ActionGroup from '@/modules/Action/ActionGroup.ts'
 @injectable()
 export default class ToggleQuestionAnalysis extends Action {
 	readonly id = Client.container
-		.resolve(Cheater)
+		.get(Cheater)
 		.generateDataKey('toggle_question_analysis')
 
 	readonly name = '切换题目解析'

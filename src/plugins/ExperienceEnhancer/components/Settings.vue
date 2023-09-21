@@ -11,7 +11,7 @@
 	}>()
 
 	const enhances = computed(() => {
-		return Client.container.resolve(EnhanceRegistry).toArray()
+		return Client.container.get(EnhanceRegistry).toArray()
 	})
 </script>
 

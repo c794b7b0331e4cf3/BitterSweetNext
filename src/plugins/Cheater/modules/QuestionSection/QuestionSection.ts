@@ -19,7 +19,7 @@ export default class QuestionSection {
 	}
 
 	get logger() {
-		return Client.container.resolve(Cheater).logger.getSubLogger({
+		return Client.container.get(Cheater).logger.getSubLogger({
 			name: '题目'
 		})
 	}
@@ -128,7 +128,8 @@ export default class QuestionSection {
 
 			if (parseInt(imageType) === 2) {
 				relativePathParts[1] = (
-					parseInt(relativePathParts[1]) - User.id
+					parseInt(relativePathParts[1]) -
+					Client.container.get(User).id
 				).toString()
 			}
 
@@ -166,7 +167,7 @@ export default class QuestionSection {
 			throw new ApplicationException('相对路径 ID 获取失败')
 		}
 
-		await Client.container.resolve(RecordQuestion).send({
+		await Client.container.get(RecordQuestion).send({
 			question_id: this.id,
 			relative_path: this.relative_path,
 			options: (() => {

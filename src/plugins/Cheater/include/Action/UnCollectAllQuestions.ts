@@ -13,7 +13,7 @@ import ActionGroup from '@/modules/Action/ActionGroup.ts'
 @injectable()
 export default class UnCollectAllQuestions extends Action {
 	readonly id = Client.container
-		.resolve(Cheater)
+		.get(Cheater)
 		.generateDataKey('un_collect_all_questions')
 
 	readonly name = '取消收藏所有题目'
@@ -27,7 +27,7 @@ export default class UnCollectAllQuestions extends Action {
 				.shouldReport()
 		}
 
-		const instance = Client.container.resolve(Cheater)
+		const instance = Client.container.get(Cheater)
 
 		if (!toValue(instance.silent)) {
 			Api.use(({ $loadingBar }) => {

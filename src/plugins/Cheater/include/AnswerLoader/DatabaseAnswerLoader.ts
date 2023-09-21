@@ -13,7 +13,7 @@ export default class DatabaseAnswerLoader extends AnswerLoader {
 		const result = new Map<string, AlphabetAnswer[]>()
 
 		const questions = await Client.container
-			.resolve(QueryQuestionsByRelativePath)
+			.get(QueryQuestionsByRelativePath)
 			.send({
 				relative_paths: this._sections.map(
 					section => section.relative_path

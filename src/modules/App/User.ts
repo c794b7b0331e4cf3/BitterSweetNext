@@ -1,11 +1,13 @@
 import Client from '@/modules/Base/Client.ts'
+import { injectable } from 'inversify'
 
+@injectable()
 export default class User {
-	static id
-	static outlineID
-	static productID
+	readonly id
+	readonly outlineID
+	readonly productID
 
-	static {
+	constructor() {
 		this.id = Number(
 			document
 				.querySelector('.header-nav li a')
@@ -17,7 +19,7 @@ export default class User {
 		this.productID = window.nowLoginProductId
 	}
 
-	static get logger() {
+	get logger() {
 		return Client.logger.getSubLogger({
 			name: '用户'
 		})

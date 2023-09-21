@@ -16,7 +16,7 @@ export default class EnhanceStateHandlerProvider extends Provider {
 			return
 		}
 
-		const registry = Client.container.resolve(EnhanceRegistry)
+		const registry = Client.container.get(EnhanceRegistry)
 
 		const { trigger } = watchTriggerable(
 			toRef(registry, 'items'),

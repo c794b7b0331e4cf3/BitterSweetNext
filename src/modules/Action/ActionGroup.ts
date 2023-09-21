@@ -9,6 +9,6 @@ export default class ActionGroup implements Named {
 	constructor(readonly name: string) {}
 
 	static createUsingPlugin(base: Construct<typeof Plugin>) {
-		return new ActionGroup(`[插件] ${Client.container.resolve(base).name}`)
+		return new ActionGroup(`[插件] ${Client.container.get(base).name}`)
 	}
 }

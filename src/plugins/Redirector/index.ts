@@ -34,7 +34,7 @@ export default class Redirector extends Plugin {
 
 	async install() {
 		if (Client.kgc_domains.includes(location.host)) {
-			await Client.container.resolve(TransferCookies).send({
+			await Client.container.get(TransferCookies).send({
 				sources: Client.kgc_domains.filter(
 					domain => location.host !== domain
 				),

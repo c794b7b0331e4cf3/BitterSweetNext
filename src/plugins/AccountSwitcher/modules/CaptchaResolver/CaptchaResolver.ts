@@ -10,7 +10,7 @@ export default abstract class CaptchaResolver {
 
 	get logger() {
 		return Client.container
-			.resolve(AccountSwitcher)
+			.get(AccountSwitcher)
 			.logger.getSubLogger({
 				name: '验证码识别器'
 			})

@@ -8,7 +8,7 @@ export default class PortHandlerProvider extends Provider {
 	register() {
 		runtime.onConnect.addListener(async port => {
 			const targetPort = Client.container
-				.resolve(BackgroundPortRegistry)
+				.get(BackgroundPortRegistry)
 				.find(port.name)
 
 			if (targetPort === null) {

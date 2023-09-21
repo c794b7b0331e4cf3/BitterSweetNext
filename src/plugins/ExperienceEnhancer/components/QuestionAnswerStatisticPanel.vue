@@ -35,15 +35,11 @@
 	}
 
 	const today = createStatistic(async () => {
-		return await Client.container
-			.resolve(QuestionAnswerStatistic)
-			.loadToday()
+		return await Client.container.get(QuestionAnswerStatistic).loadToday()
 	})
 
 	const total = createStatistic(async () => {
-		return await Client.container
-			.resolve(QuestionAnswerStatistic)
-			.loadTotal()
+		return await Client.container.get(QuestionAnswerStatistic).loadTotal()
 	})
 </script>
 

@@ -16,11 +16,9 @@
 		}
 	)
 
-	const logger = Client.container
-		.resolve(AccountSwitcher)
-		.logger.getSubLogger({
-			name: '账号创建'
-		})
+	const logger = Client.container.get(AccountSwitcher).logger.getSubLogger({
+		name: '账号创建'
+	})
 
 	const $emits = defineEmits(['submit'])
 	const form = ref<FormInst>()

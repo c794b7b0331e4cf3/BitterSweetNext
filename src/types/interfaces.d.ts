@@ -1,4 +1,6 @@
 import { Logger } from 'tslog'
+import { Construct } from '@/types/utils'
+import EventBus from 'js-event-bus'
 
 export interface Identifiable {
 	readonly id: string
@@ -18,6 +20,14 @@ export interface CanGenerateDataKey {
 
 export interface MustSetup {
 	#setup(...args: unknown[]): void
+}
+
+export interface HasDepends<T> {
+	depends_on: Construct<T>[]
+}
+
+export interface HasEvents {
+	events: EventBus
 }
 
 export interface Modular extends Identifiable {

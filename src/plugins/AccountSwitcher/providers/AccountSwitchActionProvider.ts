@@ -16,13 +16,13 @@ export default class AccountSwitchActionProvider extends Provider {
 	register() {
 		this._watchers.add(
 			watch(
-				toRef(Client.container.resolve(AccountSwitcher), 'accounts'),
+				toRef(Client.container.get(AccountSwitcher), 'accounts'),
 				newAccounts => {
 					this._unbindAllActions()
 
 					newAccounts.forEach(account => {
 						const action = new AccountSwitchAction(account)
-						Client.container.resolve(ActionRegistry).add(action)
+						Client.container.get(ActionRegistry).add(action)
 						this._registeredActions.add(action)
 					})
 				},
@@ -45,7 +45,7 @@ export default class AccountSwitchActionProvider extends Provider {
 
 	protected _unbindAllActions() {
 		this._registeredActions.forEach(action => {
-			Client.container.resolve(ActionRegistry).delete(action)
+			Client.container.get(ActionRegistry).delete(action)
 		})
 
 		this._registeredActions.clear()

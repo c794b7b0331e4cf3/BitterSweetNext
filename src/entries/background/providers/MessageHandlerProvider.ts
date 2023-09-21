@@ -3,14 +3,13 @@ import { runtime } from 'webextension-polyfill'
 import ApplicationException from '@/exceptions/ApplicationException.ts'
 import Client from '@/modules/Base/Client.ts'
 import BackgroundMessageRegistry from '@/plugins/Bundle/modules/Registry/BackgroundMessageRegistry.ts'
-import { Function } from 'ts-toolbelt'
 
 export default class MessageHandlerProvider extends Provider {
 	register() {
 		runtime.onMessage.addListener(
-			async (message: { name: string; data: unknown }, sender) => {
+			async (message: { name: string; data: {} }, sender) => {
 				const targetMessage = Client.container
-					.resolve(BackgroundMessageRegistry)
+					.get(BackgroundMessageRegistry)
 					.find(message.name)
 
 				if (targetMessage === null) {
@@ -19,12 +18,7 @@ export default class MessageHandlerProvider extends Provider {
 					).setLogger(this.logger)
 				}
 
-				return await targetMessage.send(
-					message.data as Function.Parameters<
-						typeof targetMessage.send
-					>[0],
-					sender
-				)
+				return await targetMessage.send(message.data, sender)
 			}
 		)
 	}

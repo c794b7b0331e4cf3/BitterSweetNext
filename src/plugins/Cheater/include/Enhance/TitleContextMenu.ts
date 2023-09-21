@@ -24,7 +24,7 @@ export default class TitleContextMenu extends Enhance {
 	constructor() {
 		super()
 
-		const cheater = Client.container.resolve(Cheater)
+		const cheater = Client.container.get(Cheater)
 		this.id = cheater.generateDataKey('enhance.title_context_menu')
 		this.name = `[${cheater.name}] 标题右键菜单`
 	}
@@ -54,15 +54,15 @@ export default class TitleContextMenu extends Enhance {
 			y: event.y,
 			items: [
 				new ContextMenuItem('切换题目解析', () => {
-					Client.container.resolve(ToggleQuestionAnalysis).callback()
+					Client.container.get(ToggleQuestionAnalysis).callback()
 				}),
 				new ContextMenuItem('记录所有题目', () => {
-					Client.container.resolve(RecordAllQuestion).callback()
+					Client.container.get(RecordAllQuestion).callback()
 				}),
 				new ContextMenuGroup(
 					'自动答所有题',
 					Client.container
-						.resolve(AnswerLoaderRegistry)
+						.get(AnswerLoaderRegistry)
 						.toArray()
 						.map(answerLoader => {
 							return new ContextMenuItem(

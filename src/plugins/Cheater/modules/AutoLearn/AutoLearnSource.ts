@@ -10,7 +10,7 @@ export default abstract class AutoLearnSource {
 
 	get logger() {
 		return Client.container
-			.resolve(Cheater)
+			.get(Cheater)
 			.logger.getSubLogger({
 				name: '自动刷题来源'
 			})

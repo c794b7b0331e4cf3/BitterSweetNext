@@ -11,7 +11,7 @@ export default class ActualQuestionCount extends AutoLearnTarget {
 
 	async check() {
 		const [, count] = await Client.container
-			.resolve(QuestionAnswerStatistic)
+			.get(QuestionAnswerStatistic)
 			.loadToday()
 
 		return count >= this.value

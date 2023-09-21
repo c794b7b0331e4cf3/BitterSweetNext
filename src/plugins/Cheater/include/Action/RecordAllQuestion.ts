@@ -9,7 +9,7 @@ import ActionGroup from '@/modules/Action/ActionGroup.ts'
 @injectable()
 export default class RecordAllQuestion extends Action {
 	readonly id = Client.container
-		.resolve(Cheater)
+		.get(Cheater)
 		.generateDataKey('record_all_question')
 
 	readonly name = '记录所有题目'
@@ -20,7 +20,7 @@ export default class RecordAllQuestion extends Action {
 			await section.record()
 		}
 
-		if (!Client.container.resolve(Cheater).silent.value) {
+		if (!Client.container.get(Cheater).silent.value) {
 			Api.use(({ $message }) => {
 				$message.success('记录成功!')
 			})

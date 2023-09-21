@@ -15,7 +15,7 @@ import ActionGroup from '@/modules/Action/ActionGroup.ts'
 @injectable()
 export default class OpenAccountSwitcher extends Action {
 	readonly id = Client.container
-		.resolve(AccountSwitcher)
+		.get(AccountSwitcher)
 		.generateDataKey('open_account_switcher')
 
 	readonly name = '打开账号切换器'
@@ -36,7 +36,7 @@ export default class OpenAccountSwitcher extends Action {
 				showIcon: false,
 				content: () =>
 					h(Switcher, {
-						instance: Client.container.resolve(AccountSwitcher),
+						instance: Client.container.get(AccountSwitcher),
 						onSubmit: async (account: Account) => {
 							try {
 								await new LoginTask(account).start()

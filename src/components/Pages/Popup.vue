@@ -12,7 +12,7 @@
 
 	const menus = computed(() => {
 		return Client.container
-			.resolve(PopupMenuRegistry)
+			.get(PopupMenuRegistry)
 			.toArray()
 			.map(menu => {
 				return menu.option
@@ -23,7 +23,7 @@
 	nextTick(updateActive)
 
 	const functions = computed(() => {
-		return Client.container.resolve(PopupFunctionRegistry).toArray()
+		return Client.container.get(PopupFunctionRegistry).toArray()
 	})
 </script>
 

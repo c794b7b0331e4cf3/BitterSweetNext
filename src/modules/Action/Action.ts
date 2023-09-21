@@ -31,7 +31,7 @@ export default abstract class Action
 	abstract readonly group: InstanceType<typeof ActionGroup>
 
 	get registry() {
-		return Client.container.resolve(ActionRegistry)
+		return Client.container.get(ActionRegistry)
 	}
 
 	protected _key!: Ref<Key>

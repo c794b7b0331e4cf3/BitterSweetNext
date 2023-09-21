@@ -4,7 +4,7 @@
 	import { toRef } from 'vue'
 	import Client from '@/modules/Base/Client.ts'
 
-	const navigator = Client.container.resolve(Navigator)
+	const navigator = Client.container.get(Navigator)
 </script>
 
 <template>

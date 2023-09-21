@@ -3,7 +3,7 @@ import { Question } from '@/types/models'
 import Client from '@/modules/Base/Client.ts'
 
 export default class Database extends Dexie {
-	questions!: Table<Question>
+	questions!: Table<Partial<Question>>
 
 	constructor() {
 		super(Client.env.VITE_APP_NAME, {
