@@ -19,3 +19,9 @@ export interface CanGenerateDataKey {
 export interface MustSetup {
 	#setup(...args: unknown[]): void
 }
+
+export interface Modular extends Identifiable {
+	register(): void
+
+	unregister(): void
+}
