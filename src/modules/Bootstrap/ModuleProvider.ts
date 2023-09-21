@@ -19,17 +19,6 @@ export default abstract class ModuleProvider<
 		return this._items
 	}
 
-	async setup() {
-		if (!Client.container.isBound(this._registry)) {
-			Client.container.bind(this._registry).toSelf().inSingletonScope()
-		}
-
-		for (const item of await this.items) {
-			Client.container.bind(item).toSelf().inSingletonScope()
-			Client.container.resolve(item)
-		}
-	}
-
 	@DefaultCatch(Error.handle)
 	async register() {
 		for (const item of await this.items) {
