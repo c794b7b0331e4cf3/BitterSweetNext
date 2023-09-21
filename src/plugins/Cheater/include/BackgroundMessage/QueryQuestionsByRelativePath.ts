@@ -10,7 +10,7 @@ interface Data {
 @injectable()
 export default class QueryQuestionsByRelativePath extends BackgroundMessage<
 	Data,
-	Question[]
+	Partial<Question>[]
 > {
 	readonly id = 'query_questions_by_relative_path'
 	readonly name = '通过相对路径查询题目'

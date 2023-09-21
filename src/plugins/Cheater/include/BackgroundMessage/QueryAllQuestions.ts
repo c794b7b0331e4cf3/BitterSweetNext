@@ -6,13 +6,12 @@ import { Question } from '@/types/models'
 @injectable()
 export default class QueryAllQuestions extends BackgroundMessage<
 	{},
-	Question[]
+	Partial<Question>[]
 > {
 	readonly id = 'query_all_questions'
 	readonly name = '查询所有题目'
 
 	protected callback() {
-		const DB = new Database()
-		return DB.questions.toArray()
+		return new Database().questions.toArray()
 	}
 }

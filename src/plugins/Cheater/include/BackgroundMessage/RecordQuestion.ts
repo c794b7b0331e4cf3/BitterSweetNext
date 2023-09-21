@@ -4,7 +4,7 @@ import ApplicationException from '@/exceptions/ApplicationException.ts'
 import { injectable } from 'inversify'
 import { Question } from '@/types/models'
 
-type Data = Question
+type Data = Partial<Question>
 
 @injectable()
 export default class RecordQuestion extends BackgroundMessage<Data> {
