@@ -12,6 +12,7 @@ export default class DatabaseFallbackFavoriteAnswerLoader extends AnswerLoader {
 	async load() {
 		const databaseAnswerLoader =
 			Client.container.resolve(DatabaseAnswerLoader)
+
 		const favoriteAnswerLoader =
 			Client.container.resolve(FavoriteAnswerLoader)
 
@@ -22,7 +23,10 @@ export default class DatabaseFallbackFavoriteAnswerLoader extends AnswerLoader {
 			databaseAnswerLoader.failedSections
 		)
 
-		const resultFromFavorite = await favoriteAnswerLoader.load()
+		const resultFromFavorite =
+			databaseAnswerLoader.failedSections.size > 0
+				? await favoriteAnswerLoader.load()
+				: new Map()
 
 		return new Map([
 			...resultFromDatabase.entries(),
