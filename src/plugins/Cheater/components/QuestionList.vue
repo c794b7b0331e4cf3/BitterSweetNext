@@ -8,7 +8,7 @@
 	import ApplicationException from '@/exceptions/ApplicationException.ts'
 
 	const search = ref<string>()
-	const result = ref<Question[]>([])
+	const result = ref<Partial<Question>[]>([])
 
 	Client.container
 		.get(QueryAllQuestions)
