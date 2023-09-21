@@ -7,11 +7,25 @@ export default class CourseReview extends AutoLearnSource {
 	readonly id = 'course_review'
 	readonly name = '课程复习型'
 
-	async get() {
-		const list = await Testing.fetchCourseReview()
+	readonly cache = new Set<string>()
 
-		return list.map(code => {
-			return `/testing/exam/random/fuxiAuto/${code}`
-		})
+	async get() {
+		if (this.cache.size > 0) {
+			return Array.from(this.cache)
+		}
+
+		return await Testing.fetchCourseReview()
+			.then(items => {
+				return items.map(code => {
+					return `/testing/exam/random/fuxiAuto/${code}`
+				})
+			})
+			.then(items => {
+				items.forEach(item => {
+					this.cache.add(item)
+				})
+
+				return items
+			})
 	}
 }

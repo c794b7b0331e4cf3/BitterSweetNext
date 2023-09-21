@@ -7,11 +7,17 @@ export default class SkillList extends AutoLearnSource {
 	readonly id = 'skill_list'
 	readonly name = '专项技能型'
 
-	async get() {
-		const list = await Testing.fetchSkillList()
+	readonly cache = new Set<string>()
 
-		return list.map(([, code, id]) => {
-			return `/testing/exam/skillPaper/jinengAuto/${code}/true/${id}`
+	async get() {
+		if (this.cache.size > 0) {
+			return Array.from(this.cache)
+		}
+
+		return await Testing.fetchSkillList().then(items => {
+			return items.map(([, code, id]) => {
+				return `/testing/exam/skillPaper/jinengAuto/${code}/true/${id}`
+			})
 		})
 	}
 }
