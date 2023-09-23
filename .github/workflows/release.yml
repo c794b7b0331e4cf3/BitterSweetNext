@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 签出仓库
-        uses: actions/checkout
+        uses: actions/checkout@v4
 
       - name: 设置 Node
-        uses: actions/setup-node
+        uses: actions/setup-node@v3
 
       - name: 安装 pnpm
         run: npm install -g pnpm
@@ -28,7 +28,7 @@ jobs:
       - name: 签名并发布
         run: npx web-ext sign --source-dir dist --use-submission-api --channel unlisted --api-key=${{ secrets.AMO_API_KEY }} --api-secret=${{ secrets.AMO_API_SECRET }}
 
-      - uses: actions/upload-artifact
+      - uses: actions/upload-artifact@v3
         with:
             name: out
             path: "./*.xpi"
