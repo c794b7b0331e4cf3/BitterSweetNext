@@ -28,7 +28,11 @@ jobs:
       - name: 签名并发布
         run: npx web-ext sign --source-dir dist --use-submission-api --channel unlisted --api-key=${{ secrets.AMO_API_KEY }} --api-secret=${{ secrets.AMO_API_SECRET }}
 
-      - uses: actions/upload-artifact@v3
+      - name: 列出目录 (调试)
+        run: tree
+
+      - name: 上传文件
+        uses: actions/upload-artifact@v3
         with:
-            name: out
-            path: "./*.xpi"
+          name: out
+          path: "./*.xpi"
