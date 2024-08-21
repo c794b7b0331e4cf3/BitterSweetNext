@@ -4,7 +4,8 @@
 	"scripts": {
 		"dev": "vite",
 		"dev:watch": "vite build --mode development --watch",
-		"build": "vue-tsc && vite build",
+		"check": "vue-tsc",
+		"build": "vite build",
 		"pack": "web-ext build --source-dir=dist --artifacts-dir=out",
 		"run:firefox": "web-ext run --source-dir dist --firefox=%USERPROFILE%\\scoop\\apps\\firefox-developer\\current\\firefox.exe"
 	},
